@@ -1,0 +1,38 @@
+@media (max-width: 1100px) {
+  .page-container {
+    width: min(calc(100% - 28px), var(--container-width));
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --font-size-4xl: 2.2rem;
+    --font-size-3xl: 1.75rem;
+  }
+
+  .page-container {
+    width: min(calc(100% - 24px), var(--container-width));
+  }
+
+  .primary-button,
+  .secondary-button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 520px) {
+  :root {
+    --font-size-4xl: 2rem;
+    --font-size-3xl: 1.6rem;
+    --font-size-2xl: 1.35rem;
+  }
+
+  .page-container {
+    width: min(calc(100% - 20px), var(--container-width));
+  }
+
+  .primary-button,
+  .secondary-button {
+    width: 100%;
+  }
+}

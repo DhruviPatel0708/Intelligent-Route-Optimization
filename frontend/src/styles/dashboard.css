@@ -1,0 +1,51 @@
+
+/* =========================================================
+   NAVBAR BRAND STYLING
+   ========================================================= */
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--text-dark);
+  text-decoration: none;
+}
+
+.topbar-brand-mark {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+  background: var(--primary-light);
+  border: 1px solid var(--border-green);
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.topbar-brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.topbar-brand-copy strong {
+  display: block;
+  color: var(--text-dark);
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.topbar-brand-copy small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 9px;
+  line-height: 1.2;
+}

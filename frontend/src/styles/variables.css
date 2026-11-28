@@ -1,0 +1,122 @@
+:root {
+  /* ================================
+     COLORS
+     ================================ */
+
+  --color-background: #f7f9ff;
+  --color-background-secondary: #eef5ff;
+
+  --color-soft-blue: #e4efff;
+  --color-lavender: #eee8ff;
+  --color-mint: #e2f6f0;
+  --color-peach: #fff0e6;
+  --color-soft-yellow: #fff8dc;
+
+  --color-primary: #55a88d;
+  --color-primary-hover: #478f78;
+  --color-primary-light: #e2f6f0;
+
+  --color-primary-blue: #789fe8;
+  --color-primary-blue-hover: #668bd5;
+  --color-primary-blue-light: #e4efff;
+
+  --color-text: #26334a;
+  --color-text-secondary: #4e5d75;
+  --color-text-muted: #71809a;
+  --color-text-light: #9aa6b8;
+  --color-white: #ffffff;
+
+  --color-success: #72b99f;
+  --color-success-light: #e2f6f0;
+
+  --color-warning: #e8bd6d;
+  --color-warning-light: #fff8dc;
+
+  --color-danger: #e58d8d;
+  --color-danger-light: #fff0f0;
+
+  --color-info: #789fe8;
+  --color-info-light: #e4efff;
+
+  --color-card: #ffffff;
+  --color-card-glass: rgba(255, 255, 255, 0.72);
+
+  --color-border: #e3e9f2;
+  --color-border-light: #edf1f6;
+
+  /* ================================
+     SHADOWS
+     ================================ */
+
+  --shadow-xs: 0 2px 8px rgba(38, 51, 74, 0.04);
+  --shadow-sm: 0 5px 16px rgba(38, 51, 74, 0.06);
+  --shadow-md: 0 10px 28px rgba(38, 51, 74, 0.08);
+  --shadow-lg: 0 18px 45px rgba(38, 51, 74, 0.1);
+
+  --shadow-focus: 0 0 0 3px rgba(85, 168, 141, 0.16);
+
+  /* ================================
+     BORDER RADIUS
+     ================================ */
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* ================================
+     SPACING
+     ================================ */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 48px;
+  --space-10: 64px;
+
+  /* ================================
+     TYPOGRAPHY
+     ================================ */
+
+  --font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.75rem;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+
+  /* ================================
+     LAYOUT
+     ================================ */
+
+  --container-width: 1240px;
+  --sidebar-width: 250px;
+  --navbar-height: 72px;
+
+  /* ================================
+     TRANSITIONS
+     ================================ */
+
+  --transition-fast: 150ms ease;
+  --transition-normal: 220ms ease;
+  --transition-slow: 320ms ease;
+}

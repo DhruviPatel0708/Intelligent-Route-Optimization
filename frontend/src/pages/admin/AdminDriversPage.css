@@ -1,0 +1,882 @@
+
+/* =====================================================
+   ADMIN DRIVER MANAGEMENT
+===================================================== */
+
+.admin-drivers-page {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px 28px 42px;
+  box-sizing: border-box;
+  background: #f5f7fc;
+  color: #17233b;
+}
+
+/* =====================================================
+   PAGE HEADER
+===================================================== */
+
+.admin-drivers-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: 25px;
+}
+
+.admin-drivers-eyebrow {
+  display: inline-block;
+  margin-bottom: 9px;
+  color: #4169e1;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.admin-drivers-header h1 {
+  margin: 0;
+  color: #17233b;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.9px;
+}
+
+.admin-drivers-header p {
+  max-width: 650px;
+  margin: 9px 0 0;
+  color: #8792a6;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.admin-drivers-refresh {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #dce5f4;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #3558aa;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(30, 55, 100, 0.04);
+  transition: all 0.25s ease;
+}
+
+.admin-drivers-refresh:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #4169e1;
+  background: #4169e1;
+  color: #ffffff;
+  box-shadow: 0 7px 16px rgba(65, 105, 225, 0.2);
+}
+
+.admin-drivers-refresh:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-drivers-spinning {
+  animation: admin-driver-spin 1s linear infinite;
+}
+
+@keyframes admin-driver-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   SUMMARY CARDS
+===================================================== */
+
+.admin-driver-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.admin-driver-summary-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  padding: 20px 17px;
+  overflow: hidden;
+  border: 1px solid #e8edf5;
+  border-radius: 15px;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(31, 50, 85, 0.04);
+  transition: all 0.25s ease;
+}
+
+.admin-driver-summary-card::after {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -25px;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #f5f7ff;
+  opacity: 0.8;
+}
+
+.admin-driver-summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(31, 50, 85, 0.08);
+}
+
+.admin-driver-summary-icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 47px;
+  height: 47px;
+  border-radius: 13px;
+}
+
+.admin-driver-summary-icon.total {
+  background: #edf2ff;
+  color: #4169e1;
+}
+
+.admin-driver-summary-icon.assigned {
+  background: #e8f8ef;
+  color: #209b60;
+}
+
+.admin-driver-summary-icon.unassigned {
+  background: #fff3e7;
+  color: #df8a37;
+}
+
+.admin-driver-summary-icon.active {
+  background: #f0edff;
+  color: #7960d9;
+}
+
+.admin-driver-summary-card > div:last-child {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.admin-driver-summary-card span {
+  display: block;
+  margin-bottom: 5px;
+  color: #8792a6;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.admin-driver-summary-card h2 {
+  margin: 0;
+  color: #17233b;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.admin-driver-summary-card small {
+  display: block;
+  margin-top: 5px;
+  color: #a0aabd;
+  font-size: 10px;
+}
+
+/* =====================================================
+   ASSIGNMENT PANEL
+===================================================== */
+
+.admin-driver-assignment-section {
+  margin-bottom: 25px;
+  padding: 23px;
+  border: 1px solid #e4eaf5;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 5px 17px rgba(31, 50, 85, 0.045);
+}
+
+.admin-driver-assignment-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 21px;
+}
+
+.admin-driver-assignment-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: #edf2ff;
+  color: #4169e1;
+}
+
+.admin-driver-assignment-heading span {
+  display: block;
+  margin-bottom: 5px;
+  color: #4169e1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.admin-driver-assignment-heading h2 {
+  margin: 0;
+  color: #1d2a43;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.admin-driver-assignment-heading p {
+  margin: 6px 0 0;
+  color: #8994a8;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Assignment Form */
+
+.admin-driver-assignment-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px;
+}
+
+.admin-driver-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.admin-driver-form-field label {
+  color: #34435b;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.admin-driver-form-field select {
+  width: 100%;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #e0e7f1;
+  border-radius: 10px;
+  outline: none;
+  background: #f9faff;
+  color: #35445e;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-driver-form-field select:focus {
+  border-color: #7394ed;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.08);
+}
+
+.admin-driver-form-field select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-driver-assign-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 160px;
+  height: 46px;
+  padding: 0 17px;
+  border: 1px solid #4169e1;
+  border-radius: 10px;
+  background: #4169e1;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 5px 12px rgba(65, 105, 225, 0.16);
+  transition: all 0.2s ease;
+}
+
+.admin-driver-assign-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #3156c5;
+  border-color: #3156c5;
+  box-shadow: 0 8px 16px rgba(65, 105, 225, 0.23);
+}
+
+.admin-driver-assign-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Assignment Feedback */
+
+.admin-driver-feedback {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 17px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.admin-driver-feedback.success {
+  border: 1px solid #cceedd;
+  background: #effaf4;
+  color: #218653;
+}
+
+.admin-driver-feedback.error {
+  border: 1px solid #f4d4d4;
+  background: #fff4f4;
+  color: #c74a4a;
+}
+
+.admin-driver-notice {
+  margin: 14px 0 0;
+  color: #bd7b32;
+  font-size: 12px;
+}
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.admin-driver-search-section {
+  margin-bottom: 23px;
+  padding: 14px;
+  border: 1px solid #e8edf5;
+  border-radius: 13px;
+  background: #ffffff;
+  box-shadow: 0 4px 13px rgba(31, 50, 85, 0.035);
+}
+
+.admin-driver-search {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid #e4eaf3;
+  border-radius: 10px;
+  background: #f9faff;
+  color: #8996aa;
+  transition: all 0.2s ease;
+}
+
+.admin-driver-search:focus-within {
+  border-color: #7394ed;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(65, 105, 225, 0.08);
+}
+
+.admin-driver-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #26364f;
+  font-size: 13px;
+}
+
+.admin-driver-search input::placeholder {
+  color: #a0aabd;
+}
+
+.admin-driver-search button {
+  flex-shrink: 0;
+  padding: 6px 8px;
+  border: none;
+  background: transparent;
+  color: #4169e1;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* =====================================================
+   DRIVER LIST HEADING
+===================================================== */
+
+.admin-driver-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.admin-driver-list-heading h2 {
+  margin: 0;
+  color: #1d2a43;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.admin-driver-list-heading p {
+  margin: 6px 0 0;
+  color: #8994a8;
+  font-size: 12px;
+}
+
+.admin-driver-list-heading > span {
+  flex-shrink: 0;
+  padding: 9px 13px;
+  border: 1px solid #e0e9ff;
+  border-radius: 9px;
+  background: #edf3ff;
+  color: #4169e1;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* =====================================================
+   DRIVER PROFILE GRID
+===================================================== */
+
+.admin-driver-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 19px;
+  min-width: 0;
+}
+
+.admin-driver-profile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 21px;
+  overflow: hidden;
+  border: 1px solid #e7ecf4;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 5px 17px rgba(31, 50, 85, 0.045);
+  transition: all 0.25s ease;
+}
+
+.admin-driver-profile-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #4169e1, #79a5ff);
+}
+
+.admin-driver-profile-card:hover {
+  transform: translateY(-3px);
+  border-color: #d8e3ff;
+  box-shadow: 0 10px 22px rgba(37, 65, 125, 0.08);
+}
+
+/* Driver Identity */
+
+.admin-driver-profile-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.admin-driver-profile-identity {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.admin-driver-profile-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+  border: 1px solid #dce7ff;
+  border-radius: 14px;
+  background: #edf2ff;
+  color: #4169e1;
+}
+
+.admin-driver-profile-details {
+  min-width: 0;
+}
+
+.admin-driver-profile-details > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #99a4b6;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.admin-driver-profile-details h3 {
+  margin: 0;
+  color: #1d2a43;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.admin-driver-profile-details p {
+  margin: 5px 0 0;
+  color: #8995a9;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Assignment Badge */
+
+.admin-driver-assignment-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.admin-driver-assignment-badge.assigned {
+  border: 1px solid #d0efdc;
+  background: #ecf9f1;
+  color: #21935a;
+}
+
+.admin-driver-assignment-badge.unassigned {
+  border: 1px solid #f6e1c6;
+  background: #fff7ed;
+  color: #c17c30;
+}
+
+/* Driver ID */
+
+.admin-driver-profile-id {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 17px;
+  padding: 11px 13px;
+  border: 1px solid #edf0f6;
+  border-radius: 9px;
+  background: #f8faff;
+}
+
+.admin-driver-profile-id span {
+  color: #8995a9;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.admin-driver-profile-id strong {
+  min-width: 0;
+  color: #52617a;
+  font-size: 11px;
+  font-weight: 750;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Driver Metrics */
+
+.admin-driver-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 19px;
+}
+
+.admin-driver-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 13px 11px;
+  border: 1px solid #edf0f6;
+  border-radius: 10px;
+  background: #fafbfe;
+}
+
+.admin-driver-metric svg {
+  color: #6683c8;
+}
+
+.admin-driver-metric span {
+  color: #8995a9;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.admin-driver-metric strong {
+  color: #263650;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+/* Assigned Vehicle Section */
+
+.admin-driver-vehicle-section {
+  padding-top: 16px;
+  border-top: 1px solid #edf0f6;
+}
+
+.admin-driver-vehicle-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 13px;
+  color: #60759e;
+}
+
+.admin-driver-vehicle-heading h4 {
+  margin: 0;
+  color: #34435b;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* No Assigned Vehicles */
+
+.admin-driver-no-vehicles {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px;
+  border: 1px dashed #dce4f0;
+  border-radius: 9px;
+  background: #fafbfe;
+  color: #98a3b5;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.admin-driver-no-vehicles svg {
+  flex-shrink: 0;
+  color: #9ba9bf;
+}
+
+/* Vehicle List */
+
+.admin-driver-vehicle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.admin-driver-vehicle-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #edf0f6;
+  border-radius: 10px;
+  background: #fafbfe;
+}
+
+.admin-driver-vehicle-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 9px;
+  background: #edf2ff;
+  color: #4169e1;
+}
+
+.admin-driver-vehicle-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.admin-driver-vehicle-info strong {
+  color: #34435b;
+  font-size: 12px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.admin-driver-vehicle-info span {
+  color: #939eb0;
+  font-size: 10px;
+}
+
+.admin-driver-vehicle-status {
+  flex-shrink: 0;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: #eef2f7;
+  color: #65738b;
+  font-size: 9px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.admin-driver-vehicle-status.available {
+  background: #eaf8ef;
+  color: #238b54;
+}
+
+.admin-driver-vehicle-status.in-use {
+  background: #fff3e5;
+  color: #c57b2d;
+}
+
+.admin-driver-vehicle-status.maintenance {
+  background: #fff0f0;
+  color: #cb5050;
+}
+
+.admin-driver-vehicle-status.inactive {
+  background: #eef0f4;
+  color: #778196;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1200px) {
+  .admin-driver-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1050px) {
+  .admin-driver-list {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-driver-assignment-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-driver-assign-button {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-drivers-page {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-drivers-page {
+    padding: 18px 14px 28px;
+  }
+
+  .admin-drivers-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-drivers-header h1 {
+    font-size: 25px;
+  }
+
+  .admin-drivers-refresh {
+    width: 100%;
+  }
+
+  .admin-driver-assignment-section {
+    padding: 17px;
+  }
+
+  .admin-driver-assignment-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-driver-assign-button {
+    grid-column: auto;
+  }
+
+  .admin-driver-list-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-driver-profile-top {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 450px) {
+  .admin-driver-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-driver-summary-card {
+    padding: 16px;
+  }
+
+  .admin-driver-profile-card {
+    padding: 16px;
+  }
+
+  .admin-driver-metrics {
+    gap: 6px;
+  }
+
+  .admin-driver-metric {
+    padding: 10px 8px;
+  }
+
+  .admin-driver-metric span {
+    font-size: 9px;
+  }
+
+  .admin-driver-vehicle-status {
+    padding: 5px 6px;
+    font-size: 8px;
+  }
+}

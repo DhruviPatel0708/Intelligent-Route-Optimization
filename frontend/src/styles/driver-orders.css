@@ -1,0 +1,429 @@
+
+/* ==========================================
+   DRIVER ASSIGNED ORDERS - PREMIUM UI
+========================================== */
+
+.driver-orders-page {
+  width: 100%;
+  max-width: 1550px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 26px 28px 45px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  box-sizing: border-box;
+}
+
+/* PAGE HEADER */
+
+.driver-orders-page .dashboard-page-header {
+  width: 100%;
+  padding: 28px 30px;
+  border-radius: 20px;
+  border: 1px solid #dce9f5;
+  background: linear-gradient(115deg, #ffffff 0%, #f0f6ff 55%, #eefaf5 100%);
+  box-shadow: 0 5px 20px rgba(36, 69, 110, 0.06);
+  box-sizing: border-box;
+}
+
+.driver-orders-page .dashboard-page-header h1 {
+  margin: 8px 0;
+  color: #1e293b;
+  font-size: 29px;
+  font-weight: 750;
+  letter-spacing: -0.7px;
+}
+
+.driver-orders-page .dashboard-page-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.driver-orders-page .dashboard-eyebrow {
+  color: #2563eb;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+/* SUMMARY CARDS */
+
+.driver-order-summary {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  width: 100%;
+}
+
+.driver-summary-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 145px;
+  padding: 19px;
+  border: 1px solid #e3eaf3;
+  border-radius: 17px;
+  background: #ffffff;
+  color: #1e293b;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(36, 69, 110, 0.045);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.driver-summary-card:hover {
+  transform: translateY(-3px);
+  border-color: #b9d1f5;
+  box-shadow: 0 9px 22px rgba(36, 69, 110, 0.10);
+}
+
+.driver-summary-card.active {
+  border: 1.5px solid #4f7df3;
+  background: linear-gradient(145deg, #eff5ff, #ffffff);
+  box-shadow: 0 5px 16px rgba(79, 125, 243, 0.12);
+}
+
+.driver-summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 13px;
+  border-radius: 13px;
+  background: #edf3ff;
+  color: #3568df;
+}
+
+.driver-summary-count {
+  color: #1e293b;
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 750;
+}
+
+.driver-summary-title {
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* SEARCH AND REFRESH */
+
+.driver-orders-page .orders-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+.driver-orders-page .orders-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  height: 49px;
+  gap: 12px;
+  padding: 0 16px;
+  border: 1px solid #dce5f0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #64748b;
+  box-shadow: 0 3px 10px rgba(36, 69, 110, 0.035);
+}
+
+.driver-orders-page .orders-search:focus-within {
+  border-color: #6b91ed;
+  box-shadow: 0 0 0 3px rgba(79, 125, 243, 0.10);
+}
+
+.driver-orders-page .orders-search input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #1e293b;
+  font-size: 14px;
+  box-shadow: none;
+}
+
+.driver-orders-page .orders-search input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.driver-orders-page .orders-search input::placeholder {
+  color: #9aa9bc;
+}
+
+.driver-orders-page .orders-toolbar > button {
+  min-height: 49px;
+  padding: 0 19px;
+  border: 1px solid #d5e2f2;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #315b9c;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.driver-orders-page .orders-toolbar > button:hover {
+  border-color: #4778e8;
+  background: #eff5ff;
+}
+
+/* STATUS FILTERS */
+
+.driver-order-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.driver-order-filters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 8px 15px;
+  border: 1px solid #e0e7f0;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.driver-order-filters button:hover {
+  border-color: #a9c2ef;
+  background: #f5f8ff;
+  color: #315b9c;
+}
+
+.driver-order-filters button:has(span) {
+  box-shadow: 0 2px 6px rgba(36, 69, 110, 0.025);
+}
+
+/* FILTER COUNT BADGE */
+
+.driver-order-filters button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 5px;
+  border-radius: 20px;
+  background: #edf2f8;
+  color: #52647c;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+/* ORDER GRID */
+
+.driver-orders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+}
+
+.driver-order-item {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+  padding: 0;
+}
+
+/* ORDER CARD */
+
+.driver-orders-page .order-card {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 22px;
+  box-sizing: border-box;
+  border: 1px solid #e3eaf2;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(36, 69, 110, 0.05);
+  overflow-wrap: anywhere;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.driver-orders-page .order-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(36, 69, 110, 0.09);
+}
+
+.driver-orders-page .order-card-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.driver-orders-page .order-info-tile {
+  min-width: 0;
+  padding: 13px;
+  border-radius: 11px;
+  background: #f5f8fc;
+}
+
+.driver-orders-page .order-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* DELIVERY ACTIONS */
+
+.driver-order-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.driver-order-actions button {
+  min-height: 39px;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.driver-order-actions button:hover:not(:disabled) {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+}
+
+.driver-order-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* EMPTY STATE */
+
+.driver-orders-page > div > .empty-state,
+.driver-orders-page .empty-state {
+  width: 100%;
+  min-height: 190px;
+  padding: 35px 22px;
+  border: 1px dashed #d4dfed;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #ffffff, #f7faff);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* NOTIFICATIONS */
+
+.driver-orders-page > div[style*="background"],
+.driver-orders-page > div[style*="background-color"] {
+  overflow-wrap: anywhere;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+  .driver-order-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .driver-orders-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .driver-orders-page {
+    padding: 20px;
+    gap: 18px;
+  }
+
+  .driver-order-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .driver-orders-page .orders-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .driver-orders-page .orders-toolbar > button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .driver-orders-page {
+    padding: 15px 12px 28px;
+  }
+
+  .driver-orders-page .dashboard-page-header {
+    padding: 21px 18px;
+  }
+
+  .driver-orders-page .dashboard-page-header h1 {
+    font-size: 23px;
+  }
+
+  .driver-order-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .driver-summary-card {
+    min-height: 125px;
+    padding: 14px;
+  }
+
+  .driver-summary-count {
+    font-size: 23px;
+  }
+
+  .driver-order-filters {
+    gap: 8px;
+  }
+
+  .driver-order-filters button {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .driver-orders-page .order-card {
+    padding: 16px;
+  }
+
+  .driver-orders-page .order-card-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .driver-order-actions {
+    justify-content: flex-start;
+  }
+}

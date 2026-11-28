@@ -1,0 +1,506 @@
+
+/* =========================================
+   SIDEBAR - MAIN LAYOUT
+========================================= */
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 260px;
+  height: 100vh;
+  height: 100dvh;
+
+  padding: 20px 15px;
+  box-sizing: border-box;
+
+  background: #ffffff;
+  border-right: 1px solid #e9edf3;
+
+  color: #26334a;
+
+  overflow: hidden;
+
+  transition: transform 0.3s ease;
+}
+
+/* =========================================
+   BRAND
+========================================= */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 55px;
+  padding: 0 8px 18px;
+
+  border-bottom: 1px solid #edf0f5;
+}
+
+.sidebar-brand-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #315bea, #6386ff);
+
+  border-radius: 12px;
+}
+
+.sidebar-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sidebar-brand-text strong {
+  color: #17243b;
+  font-size: 19px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+}
+
+.sidebar-brand-text span {
+  color: #8792a5;
+  font-size: 11px;
+}
+
+/* =========================================
+   MOBILE CLOSE BUTTON
+========================================= */
+
+.sidebar-mobile-close {
+  display: none;
+  margin-left: auto;
+
+  border: none;
+  background: transparent;
+  color: #667085;
+
+  cursor: pointer;
+}
+
+/* =========================================
+   USER INFORMATION
+========================================= */
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 22px 0 26px;
+  padding: 12px;
+
+  background: #f7f9fd;
+  border: 1px solid #edf0f6;
+  border-radius: 12px;
+}
+
+.sidebar-user-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  color: #ffffff;
+  background: linear-gradient(135deg, #536dfe, #8096ff);
+
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sidebar-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.sidebar-user-info strong {
+  color: #26334a;
+  font-size: 13px;
+  font-weight: 650;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-user-info span {
+  color: #8792a5;
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   SCROLLABLE MENU AREA
+========================================= */
+
+.sidebar-scroll-area {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 0 2px 15px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #dce2ed transparent;
+}
+
+.sidebar-scroll-area::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar-scroll-area::-webkit-scrollbar-thumb {
+  background: #dce2ed;
+  border-radius: 10px;
+}
+
+/* =========================================
+   SECTION TITLES
+========================================= */
+
+.sidebar-section-title {
+  margin: 8px 10px 12px;
+
+  color: #9aa4b5;
+
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.sidebar-account-title {
+  margin-top: 28px;
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+.sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sidebar-link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  width: 100%;
+  min-height: 45px;
+
+  padding: 0 13px;
+  box-sizing: border-box;
+
+  color: #657188;
+  background: transparent;
+
+  border-radius: 10px;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 550;
+
+  transition: all 0.2s ease;
+}
+
+.sidebar-link svg {
+  flex-shrink: 0;
+  color: #8995a8;
+  transition: color 0.2s ease;
+}
+
+.sidebar-link:hover {
+  color: #315bea;
+  background: #f2f5ff;
+}
+
+.sidebar-link:hover svg {
+  color: #315bea;
+}
+
+.sidebar-link-active {
+  color: #315bea;
+  background: #edf2ff;
+  font-weight: 700;
+}
+
+.sidebar-link-active svg {
+  color: #315bea;
+}
+
+.sidebar-link-active::before {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+
+  width: 3px;
+
+  background: #315bea;
+  border-radius: 0 5px 5px 0;
+}
+
+/* =========================================
+   FIXED BOTTOM SECTION
+========================================= */
+
+.sidebar-bottom {
+  flex-shrink: 0;
+
+  margin-top: auto;
+  padding: 15px 2px 3px;
+
+  border-top: 1px solid #edf0f5;
+  background: #ffffff;
+}
+
+/* SYSTEM STATUS */
+
+.sidebar-footer {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  padding: 12px;
+
+  background: #f5f8ff;
+  border: 1px solid #e9efff;
+  border-radius: 11px;
+}
+
+.sidebar-footer-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  color: #315bea;
+  background: #e8eeff;
+
+  border-radius: 9px;
+}
+
+.sidebar-footer > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-footer strong {
+  color: #34415a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.sidebar-footer span {
+  color: #8994a7;
+  font-size: 10px;
+}
+
+/* =========================================
+   LOGOUT BUTTON
+========================================= */
+
+.sidebar-logout-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 46px;
+
+  margin-top: 12px;
+  padding: 0 14px;
+
+  color: #d04444;
+  background: #fff5f5;
+
+  border: 1px solid #f5dddd;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.sidebar-logout-button svg {
+  flex-shrink: 0;
+}
+
+.sidebar-logout-button:hover {
+  color: #ffffff;
+  background: #d04444;
+  border-color: #d04444;
+
+  box-shadow: 0 5px 14px rgba(208, 68, 68, 0.16);
+}
+
+.sidebar-logout-button:active {
+  transform: scale(0.98);
+}
+
+.sidebar-logout-button:focus-visible,
+.sidebar-link:focus-visible {
+  outline: 3px solid rgba(49, 91, 234, 0.25);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   MOBILE OVERLAY
+========================================= */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =========================================
+   DASHBOARD MAIN CONTENT ALIGNMENT
+========================================= */
+
+.dashboard-shell {
+  display: flex;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  box-sizing: border-box;
+}
+
+.dashboard-main {
+  flex: 1;
+
+  width: calc(100% - 260px);
+  min-width: 0;
+
+  margin-left: 260px;
+
+  box-sizing: border-box;
+}
+
+.dashboard-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+/* CUSTOMER GRID WIDTH FIX */
+
+.admin-customer-grid {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+
+  box-sizing: border-box;
+}
+
+.admin-customer-card {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+  .sidebar {
+    width: 260px;
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+
+  .sidebar.sidebar-open {
+    transform: translateX(0);
+    box-shadow: 10px 0 35px rgba(20, 35, 65, 0.15);
+  }
+
+  .sidebar-mobile-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sidebar-overlay {
+    display: block;
+
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    background: rgba(15, 23, 42, 0.42);
+  }
+
+  .dashboard-main {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .dashboard-content {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .sidebar {
+    width: min(280px, 85vw);
+    padding: 16px 13px;
+  }
+
+  .sidebar-user {
+    margin: 17px 0 22px;
+  }
+
+  .sidebar-link {
+    min-height: 44px;
+    font-size: 12px;
+  }
+}

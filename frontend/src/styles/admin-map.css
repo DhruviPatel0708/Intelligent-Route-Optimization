@@ -1,0 +1,970 @@
+
+/* ==========================================
+   ADMIN GUJARAT OPERATIONS MAP
+   Premium Light Blue Dashboard
+   Admin-only scoped styling
+========================================== */
+
+/* ==========================================
+   PAGE BASE
+========================================== */
+
+.admin-gujarat-map-page {
+  width: 100%;
+  min-width: 0;
+  color: #244768;
+  box-sizing: border-box;
+}
+
+.admin-gujarat-map-page *,
+.admin-gujarat-map-page *::before,
+.admin-gujarat-map-page *::after {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   PREMIUM ADMIN HERO HEADER
+========================================== */
+
+.admin-gujarat-map-page .admin-map-hero {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  margin-bottom: 22px;
+  padding: 25px 28px 28px;
+  border: 1px solid #dce8f7;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(91, 153, 231, 0.20),
+      transparent 30%
+    ),
+    linear-gradient(
+      120deg,
+      #f5f9ff 0%,
+      #eaf3ff 55%,
+      #e3efff 100%
+    );
+  box-shadow: 0 7px 24px rgba(30, 64, 110, 0.06);
+}
+
+.admin-gujarat-map-page .admin-map-hero::after {
+  position: absolute;
+  right: -65px;
+  bottom: -110px;
+  width: 260px;
+  height: 260px;
+  border: 1px solid rgba(65, 132, 205, 0.10);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.admin-gujarat-map-page .admin-map-hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+/* Back button */
+
+.admin-gujarat-map-page .admin-map-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #d5e3f4;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #35689f;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-gujarat-map-page .admin-map-back-button:hover {
+  border-color: #3478d4;
+  background: #3478d4;
+  color: #ffffff;
+  transform: translateX(-2px);
+}
+
+.admin-gujarat-map-page .admin-map-back-button:focus-visible {
+  outline: 3px solid rgba(52, 120, 212, 0.25);
+  outline-offset: 3px;
+}
+
+/* Live monitoring indicator */
+
+.admin-gujarat-map-page .admin-map-live-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border: 1px solid #cdebdc;
+  border-radius: 30px;
+  background: #f0fbf5;
+  color: #16804b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.admin-gujarat-map-page .admin-map-live-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #20b66a;
+  box-shadow: 0 0 0 4px rgba(32, 182, 106, 0.12);
+}
+
+/* Hero content */
+
+.admin-gujarat-map-page .admin-map-hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.admin-gujarat-map-page .admin-map-hero-main {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+}
+
+.admin-gujarat-map-page .admin-map-title-icon {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  place-items: center;
+  border: 1px solid #d4e6fb;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #ffffff, #e1efff);
+  color: #3478c5;
+  box-shadow: 0 5px 14px rgba(48, 105, 173, 0.10);
+}
+
+.admin-gujarat-map-page .admin-map-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  color: #3478c5;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.admin-gujarat-map-page .admin-map-hero h1 {
+  margin: 0 0 9px;
+  color: #17345f;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 850;
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+}
+
+.admin-gujarat-map-page .admin-map-hero p {
+  max-width: 570px;
+  margin: 0;
+  color: #71839d;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Operational region card */
+
+.admin-gujarat-map-page .admin-map-location-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 230px;
+  padding: 15px 17px;
+  border: 1px solid rgba(211, 227, 246, 0.95);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 4px 15px rgba(30, 64, 110, 0.04);
+}
+
+.admin-gujarat-map-page .admin-map-location-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  place-items: center;
+  border-radius: 12px;
+  background: #e8f2ff;
+  color: #3478c5;
+}
+
+.admin-gujarat-map-page .admin-map-location-card > div:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-gujarat-map-page .admin-map-location-card span {
+  color: #8498b1;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.admin-gujarat-map-page .admin-map-location-card strong {
+  color: #244768;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.admin-gujarat-map-page .admin-map-location-card small {
+  color: #8799ad;
+  font-size: 10px;
+}
+
+/* ==========================================
+   MAP TOOLBAR
+========================================== */
+
+.admin-gujarat-map-page .map-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  border: 1px solid #e2ebf6;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgba(35, 74, 120, 0.05);
+}
+
+.admin-gujarat-map-page .map-toolbar-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #244768;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.admin-gujarat-map-page .map-toolbar-title svg {
+  color: #4388cf;
+}
+
+.admin-gujarat-map-page .orders-filter {
+  min-width: 190px;
+  padding: 11px 14px;
+  border: 1px solid #d8e4f2;
+  border-radius: 10px;
+  outline: none;
+  background: #f8fbff;
+  color: #284766;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-gujarat-map-page .orders-filter:focus {
+  border-color: #5b9be6;
+  box-shadow: 0 0 0 3px rgba(91, 155, 230, 0.12);
+}
+
+/* ==========================================
+   MAIN MAP LAYOUT
+========================================== */
+
+.admin-gujarat-map-page .map-page-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 22px;
+  align-items: start;
+  width: 100%;
+  min-width: 0;
+}
+
+.admin-gujarat-map-page .map-main-panel,
+.admin-gujarat-map-page .dashboard-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e2ebf6;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(35, 74, 120, 0.06);
+}
+
+.admin-gujarat-map-page .map-main-panel {
+  padding: 10px;
+}
+
+.admin-gujarat-map-page .map-side-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ==========================================
+   PANEL HEADERS
+========================================== */
+
+.admin-gujarat-map-page .dashboard-panel-header {
+  padding: 20px;
+  border-bottom: 1px solid #edf2f8;
+}
+
+.admin-gujarat-map-page .dashboard-panel-header span {
+  color: #7290b1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.admin-gujarat-map-page .dashboard-panel-header h2 {
+  margin: 6px 0 0;
+  color: #183b63;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+/* ==========================================
+   SUMMARY CARDS
+========================================== */
+
+.admin-gujarat-map-page .admin-map-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+}
+
+.admin-gujarat-map-page .admin-map-summary-item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e7eef7;
+  border-radius: 13px;
+  background: #f7faff;
+  transition: 0.2s ease;
+}
+
+.admin-gujarat-map-page .admin-map-summary-item:hover {
+  border-color: #c6dcf5;
+  background: #f2f7ff;
+}
+
+.admin-gujarat-map-page .admin-map-summary-item > div {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 12px;
+  background: #e7f1ff;
+  color: #397cc4;
+}
+
+.admin-gujarat-map-page .admin-map-summary-item > span {
+  color: #607b99;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.admin-gujarat-map-page .admin-map-summary-item > strong {
+  color: #183b63;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   VEHICLE POSITION LIST
+========================================== */
+
+.admin-gujarat-map-page .map-order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 20px;
+}
+
+.admin-gujarat-map-page .map-vehicle-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e7eef7;
+  border-radius: 12px;
+  background: #f8fbff;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-gujarat-map-page .map-vehicle-card:hover {
+  border-color: #a9c8ee;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(35, 74, 120, 0.06);
+}
+
+.admin-gujarat-map-page .map-vehicle-card > div:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-gujarat-map-page .map-vehicle-card strong {
+  overflow: hidden;
+  color: #244768;
+  font-size: 13px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-gujarat-map-page .map-vehicle-card span {
+  color: #7890aa;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.admin-gujarat-map-page .map-list-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border-radius: 11px;
+  background: #e7f1ff;
+  color: #397cc4;
+}
+
+.admin-gujarat-map-page .map-list-icon.vehicle {
+  background: #eaf4ff;
+  color: #3477b9;
+}
+
+/* ==========================================
+   MAP WRAPPER
+========================================== */
+
+.admin-gujarat-map-page .iro-map-wrapper {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  min-width: 0;
+  min-height: 500px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #eaf1f8;
+  isolation: isolate;
+}
+
+.admin-gujarat-map-page .iro-leaflet-map {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  background: #eaf1f8;
+}
+
+.admin-gujarat-map-page .leaflet-container {
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+  background: #eaf1f8;
+}
+
+/* Zoom controls */
+
+.admin-gujarat-map-page .leaflet-control-zoom {
+  overflow: hidden;
+  border: 1px solid #dce7f3 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 3px 12px rgba(35, 74, 120, 0.12) !important;
+}
+
+.admin-gujarat-map-page .leaflet-control-zoom a {
+  background: #ffffff !important;
+  color: #244768 !important;
+}
+
+.admin-gujarat-map-page .leaflet-control-zoom a:hover {
+  background: #edf5ff !important;
+}
+
+/* ==========================================
+   ADMIN MAP MARKERS
+   Scoped to Admin Gujarat Map only
+========================================== */
+
+.admin-gujarat-map-page .iro-marker-container {
+  border: none !important;
+  background: transparent !important;
+}
+
+.admin-gujarat-map-page .iro-map-marker {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 3px 12px rgba(20, 50, 90, 0.28);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* Order priority colors */
+
+.admin-gujarat-map-page .iro-map-marker.order-marker {
+  background: #2878d0;
+  color: #ffffff;
+}
+
+.admin-gujarat-map-page .iro-map-marker.priority-critical {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.admin-gujarat-map-page .iro-map-marker.priority-high {
+  background: #f97316;
+  color: #ffffff;
+}
+
+.admin-gujarat-map-page .iro-map-marker.priority-medium {
+  background: #eab308;
+  color: #ffffff;
+}
+
+.admin-gujarat-map-page .iro-map-marker.priority-low {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.admin-gujarat-map-page .iro-map-marker.priority-default {
+  background: #2878d0;
+  color: #ffffff;
+}
+
+/* Vehicle marker */
+
+.admin-gujarat-map-page .iro-map-marker.vehicle-marker {
+  background: #173f68;
+  color: #ffffff;
+  font-size: 17px;
+}
+
+/* Current location */
+
+.admin-gujarat-map-page .iro-map-marker.current-marker {
+  background: #16a36a;
+  color: #ffffff;
+}
+
+/* Route stop */
+
+.admin-gujarat-map-page .iro-map-marker.stop-marker {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+/* Delivered order */
+
+.admin-gujarat-map-page .iro-map-marker.delivered-marker {
+  background: #64748b;
+  color: #ffffff;
+}
+
+/* ==========================================
+   ADMIN MAP LEGEND
+========================================== */
+
+.admin-gujarat-map-page .admin-map-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 12px 15px;
+  margin-bottom: 10px;
+  border: 1px solid #e5edf7;
+  border-radius: 12px;
+  background: #f8fbff;
+}
+
+.admin-gujarat-map-page .admin-map-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #526f8e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-gujarat-map-page .admin-map-legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+}
+
+.admin-gujarat-map-page .admin-map-legend .legend-order {
+  background: #2878d0;
+  box-shadow: 0 0 0 3px rgba(40, 120, 208, 0.12);
+}
+
+.admin-gujarat-map-page .admin-map-legend .legend-vehicle {
+  background: #173f68;
+  box-shadow: 0 0 0 3px rgba(23, 63, 104, 0.12);
+}
+
+/* Existing MapView legend */
+
+.admin-gujarat-map-page .iro-map-legend {
+  position: absolute;
+  z-index: 1000;
+  top: 14px;
+  left: 14px;
+  width: 205px;
+  max-width: calc(100% - 28px);
+  padding: 15px;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+  pointer-events: auto;
+}
+
+.admin-gujarat-map-page .iro-map-legend > div:first-child {
+  color: #1e293b;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   MAP POPUP
+========================================== */
+
+.admin-gujarat-map-page .leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 5px 20px rgba(15, 23, 42, 0.14);
+}
+
+.admin-gujarat-map-page .leaflet-popup-content {
+  margin: 14px 16px;
+}
+
+.admin-gujarat-map-page .leaflet-popup-tip {
+  background: #ffffff;
+}
+
+.admin-gujarat-map-page .map-popup {
+  display: flex;
+  min-width: 160px;
+  flex-direction: column;
+  gap: 7px;
+  color: #244768;
+}
+
+.admin-gujarat-map-page .map-popup strong {
+  margin-bottom: 3px;
+  color: #183b63;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.admin-gujarat-map-page .map-popup span {
+  color: #526b87;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.admin-gujarat-map-page .map-popup small {
+  padding-top: 5px;
+  border-top: 1px solid #edf2f8;
+  color: #7890aa;
+  font-size: 10px;
+}
+
+/* ==========================================
+   MAP STATUS
+========================================== */
+
+.admin-gujarat-map-page .map-status-card {
+  position: absolute;
+  z-index: 1100;
+  top: 14px;
+  right: 14px;
+  left: auto;
+  max-width: 230px;
+  padding: 11px 15px;
+  border: 1px solid #dce7f3;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #244768;
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgba(20, 50, 90, 0.12);
+}
+
+.admin-gujarat-map-page .map-error {
+  border-color: #fecaca;
+  background: #fff7f7;
+  color: #b42318;
+}
+
+/* ==========================================
+   ROUTE SUMMARY
+========================================== */
+
+.admin-gujarat-map-page .map-route-summary {
+  position: absolute;
+  z-index: 1100;
+  right: 14px;
+  bottom: 14px;
+  left: auto;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 6px 16px;
+  padding: 13px 16px;
+  border: 1px solid #dce7f3;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 4px 14px rgba(20, 50, 90, 0.12);
+}
+
+.admin-gujarat-map-page .map-route-summary span {
+  color: #7890aa;
+  font-size: 11px;
+}
+
+.admin-gujarat-map-page .map-route-summary strong {
+  color: #244768;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ==========================================
+   EMPTY MAP
+========================================== */
+
+.admin-gujarat-map-page .iro-map-empty {
+  position: absolute;
+  z-index: 1200;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 13px 16px;
+  border: 1px solid #dce7f3;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #244768;
+  pointer-events: none;
+}
+
+.admin-gujarat-map-page .iro-map-empty strong {
+  font-size: 13px;
+}
+
+.admin-gujarat-map-page .iro-map-empty span {
+  color: #7890aa;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   RESPONSIVE: TABLET
+========================================== */
+
+@media (max-width: 1100px) {
+  .admin-gujarat-map-page .map-page-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-gujarat-map-page .map-side-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .admin-gujarat-map-page .admin-map-hero-content {
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE: MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+  .admin-gujarat-map-page .admin-map-hero {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .admin-gujarat-map-page .admin-map-hero-top {
+    margin-bottom: 22px;
+  }
+
+  .admin-gujarat-map-page .admin-map-hero-content {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .admin-gujarat-map-page .admin-map-location-card {
+    min-width: 0;
+  }
+
+  .admin-gujarat-map-page .map-side-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-gujarat-map-page .map-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-gujarat-map-page .orders-filter {
+    width: 100%;
+  }
+
+  .admin-gujarat-map-page .iro-map-wrapper {
+    height: 480px;
+    min-height: 420px;
+  }
+
+  .admin-gujarat-map-page .iro-leaflet-map {
+    min-height: 420px;
+  }
+
+  .admin-gujarat-map-page .iro-map-legend {
+    top: 10px;
+    left: 10px;
+    width: 180px;
+    padding: 11px;
+  }
+
+  .admin-gujarat-map-page .map-status-card {
+    top: auto;
+    right: 10px;
+    bottom: 10px;
+    max-width: 180px;
+  }
+
+  .admin-gujarat-map-page .map-route-summary {
+    right: 10px;
+    bottom: 10px;
+    padding: 10px;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE: SMALL MOBILE
+========================================== */
+
+@media (max-width: 480px) {
+  .admin-gujarat-map-page .admin-map-hero {
+    padding: 17px;
+  }
+
+  .admin-gujarat-map-page .admin-map-hero-top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .admin-gujarat-map-page .admin-map-back-button {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .admin-gujarat-map-page .admin-map-live-status {
+    padding: 7px 10px;
+    font-size: 9px;
+  }
+
+  .admin-gujarat-map-page .admin-map-hero-main {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .admin-gujarat-map-page .admin-map-title-icon {
+    width: 48px;
+    height: 48px;
+    flex-basis: 48px;
+    border-radius: 13px;
+  }
+
+  .admin-gujarat-map-page .admin-map-title-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .admin-gujarat-map-page .admin-map-hero h1 {
+    font-size: 23px;
+  }
+
+  .admin-gujarat-map-page .admin-map-hero p {
+    font-size: 12px;
+  }
+
+  .admin-gujarat-map-page .map-main-panel {
+    padding: 6px;
+  }
+
+  .admin-gujarat-map-page .dashboard-panel-header {
+    padding: 16px;
+  }
+
+  .admin-gujarat-map-page .admin-map-summary {
+    padding: 14px;
+  }
+
+  .admin-gujarat-map-page .map-order-list {
+    padding: 14px;
+  }
+
+  .admin-gujarat-map-page .map-page-layout {
+    gap: 14px;
+  }
+
+  .admin-gujarat-map-page .iro-map-wrapper {
+    height: 440px;
+    min-height: 400px;
+  }
+
+  .admin-gujarat-map-page .iro-map-legend {
+    width: 165px;
+    padding: 9px;
+  }
+
+  .admin-gujarat-map-page .map-route-summary {
+    grid-template-columns: auto auto;
+    gap: 5px 9px;
+    font-size: 10px;
+  }
+}

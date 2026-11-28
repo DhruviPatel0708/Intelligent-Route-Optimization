@@ -1,0 +1,554 @@
+
+/* =========================================
+   ADMIN ROUTE MANAGEMENT
+========================================= */
+
+/* =========================================
+   PREMIUM PAGE HEADER
+========================================= */
+
+.admin-routes-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  width: 100%;
+  min-height: 190px;
+
+  margin: 0 0 28px;
+  padding: 32px 36px;
+
+  overflow: hidden;
+  box-sizing: border-box;
+
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(112, 145, 255, 0.20),
+      transparent 32%
+    ),
+    linear-gradient(
+      120deg,
+      #ffffff 0%,
+      #f0f4ff 100%
+    );
+
+  border: 1px solid #e0e8ff;
+  border-radius: 20px;
+
+  box-shadow:
+    0 8px 28px rgba(39, 70, 140, 0.07);
+}
+
+.admin-routes-header::after {
+  content: "";
+
+  position: absolute;
+  right: 160px;
+  top: -105px;
+
+  width: 270px;
+  height: 270px;
+
+  border: 1px solid rgba(74, 111, 230, 0.12);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.admin-routes-heading-content {
+  position: relative;
+  z-index: 1;
+
+  min-width: 0;
+}
+
+.admin-routes-header .dashboard-eyebrow {
+  display: inline-flex;
+  align-items: center;
+
+  margin-bottom: 13px;
+  padding: 7px 13px;
+
+  color: #315bea;
+  background: #e8eeff;
+
+  border: 1px solid #dce5ff;
+  border-radius: 30px;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.admin-routes-header h1 {
+  margin: 0;
+
+  color: #192b49;
+
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.admin-routes-header p {
+  max-width: 550px;
+
+  margin: 11px 0 0;
+
+  color: #687995;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* OPTIMIZATION BUTTON */
+
+.admin-routes-header .dashboard-primary-button {
+  position: relative;
+  z-index: 2;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  flex-shrink: 0;
+
+  min-height: 48px;
+  padding: 0 22px;
+
+  color: #ffffff;
+
+  background: linear-gradient(
+    135deg,
+    #315bea,
+    #5278ff
+  );
+
+  border: 1px solid #315bea;
+  border-radius: 11px;
+
+  font-size: 13px;
+  font-weight: 750;
+
+  box-shadow:
+    0 7px 17px rgba(49, 91, 234, 0.22);
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.admin-routes-header .dashboard-primary-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  background: linear-gradient(
+    135deg,
+    #254bd1,
+    #4268ef
+  );
+
+  box-shadow:
+    0 10px 22px rgba(49, 91, 234, 0.30);
+}
+
+.admin-routes-header .dashboard-primary-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   ROUTE CARD GRID
+========================================= */
+
+.admin-route-list {
+  display: grid;
+
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+
+  gap: 22px;
+
+  width: 100%;
+  min-width: 0;
+
+  margin-top: 24px;
+  padding-bottom: 30px;
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   ROUTE CARD
+========================================= */
+
+.admin-route-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 300px;
+
+  padding: 24px;
+
+  background: #ffffff;
+
+  border: 1px solid #e6ebf3;
+  border-radius: 18px;
+
+  box-shadow:
+    0 4px 16px rgba(25, 42, 70, 0.045);
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-route-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 10px 26px rgba(25, 42, 70, 0.09);
+}
+
+/* =========================================
+   ROUTE CARD HEADER
+========================================= */
+
+.admin-route-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding-bottom: 19px;
+
+  border-bottom: 1px solid #edf0f5;
+}
+
+.admin-route-card-header > div:first-child > span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #8b96a9;
+
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.admin-route-card-header h2 {
+  margin: 0;
+
+  color: #1d2b43;
+
+  font-size: 19px;
+  font-weight: 750;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ROUTE INFORMATION
+========================================= */
+
+.admin-route-info-grid {
+  display: grid;
+
+  grid-template-columns: repeat(
+    2,
+    minmax(0, 1fr)
+  );
+
+  gap: 20px 18px;
+
+  padding: 22px 0;
+
+  border-bottom: 1px solid #edf0f5;
+}
+
+.admin-route-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  min-width: 0;
+}
+
+.admin-route-info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 38px;
+  height: 38px;
+
+  flex-shrink: 0;
+
+  color: #315bea;
+  background: #edf2ff;
+
+  border-radius: 11px;
+}
+
+.admin-route-info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  min-width: 0;
+}
+
+.admin-route-info-content span {
+  color: #8994a7;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.admin-route-info-content strong {
+  color: #26334a;
+
+  font-size: 13px;
+  font-weight: 750;
+
+  overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ROUTE SUMMARY
+========================================= */
+
+.admin-route-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+
+  padding: 19px 0;
+}
+
+.admin-route-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-route-summary-label {
+  color: #8994a7;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.admin-route-summary-item strong {
+  color: #26334a;
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.admin-route-unassigned {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+
+  padding: 8px 12px;
+
+  background: #fff7e8;
+
+  border: 1px solid #f7e4bd;
+  border-radius: 9px;
+}
+
+.admin-route-unassigned strong {
+  color: #b7791f;
+  font-size: 15px;
+}
+
+.admin-route-unassigned span {
+  color: #a87932;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+/* =========================================
+   ROUTE ACTION BUTTONS
+========================================= */
+
+.admin-route-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: auto;
+  padding-top: 16px;
+
+  border-top: 1px solid #edf0f5;
+}
+
+.admin-route-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  min-height: 39px;
+  padding: 0 16px;
+
+  border-radius: 9px;
+
+  font-size: 12px;
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.admin-route-actions .secondary-action-button {
+  color: #315bea;
+  background: #edf2ff;
+
+  border: 1px solid #dce5ff;
+}
+
+.admin-route-actions .secondary-action-button:hover {
+  color: #ffffff;
+  background: #315bea;
+  border-color: #315bea;
+}
+
+.admin-route-actions .panel-link {
+  color: #52627b;
+  background: #f7f9fc;
+
+  border: 1px solid #e8edf4;
+}
+
+.admin-route-actions .panel-link:hover {
+  color: #315bea;
+  background: #edf2ff;
+  border-color: #dce5ff;
+}
+
+/* =========================================
+   INLINE ERROR
+========================================= */
+
+.admin-inline-error {
+  margin: 18px 0;
+  padding: 14px 17px;
+
+  color: #b42318;
+  background: #fff4f2;
+
+  border: 1px solid #f5d2ce;
+  border-radius: 10px;
+
+  font-size: 13px;
+}
+
+/* =========================================
+   LOADING ANIMATION
+========================================= */
+
+.spin-icon {
+  animation: admin-route-spin 1s linear infinite;
+}
+
+@keyframes admin-route-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .admin-route-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-routes-header {
+    align-items: flex-start;
+    flex-direction: column;
+
+    gap: 22px;
+
+    min-height: auto;
+    padding: 25px 23px;
+  }
+
+  .admin-routes-header::after {
+    right: -100px;
+  }
+
+  .admin-routes-header h1 {
+    font-size: 29px;
+  }
+
+  .admin-routes-header .dashboard-primary-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-route-card {
+    padding: 18px;
+  }
+
+  .admin-route-info-grid {
+    gap: 16px 10px;
+  }
+
+  .admin-route-summary {
+    gap: 20px;
+  }
+
+  .admin-route-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .admin-routes-header {
+    padding: 21px 17px;
+  }
+
+  .admin-routes-header h1 {
+    font-size: 26px;
+  }
+
+  .admin-routes-header p {
+    font-size: 12px;
+  }
+
+  .admin-route-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-route-card-header h2 {
+    font-size: 16px;
+  }
+}
